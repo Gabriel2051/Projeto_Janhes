@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projeto Janhes</title>
+    <meta name="theme-color" content="#ff7a1a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="locked">
+<section id="login-screen" class="login-screen">
+    <div class="login-brand">
+        <span class="brand-mark">J</span>
+        <p>Lanchonete e atendimento</p>
+        <h1>Projeto Janhes</h1>
+        <div class="snack-visual" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+    <form id="login-form" class="login-card">
+        <h2>Acesso administrativo</h2>
+        <label>Usuario<input id="username" autocomplete="username" required></label>
+        <label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Entrar</button>
+        <p id="login-message"></p>
+    </form>
+</section>
+
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-mark">J</span>
+        <div>
+            <h1>Projeto Janhes</h1>
+            <small>Lanchonete</small>
+        </div>
+    </div>
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="orders">Pedidos</button>
+    <button data-view="products">Produtos</button>
+    <button data-view="expenses">Gastos</button>
+    <button data-view="notes">Anotacoes</button>
+    <button data-view="reminders">Lembretes</button>
+    <button data-view="reports">Relatorios</button>
+    <button data-view="users">Usuarios</button>
+</aside>
+
+<main>
+    <header class="topbar">
+        <div>
+            <strong id="view-title">Dashboard</strong>
+            <span>Operacao diaria, caixa e financeiro</span>
+        </div>
+        <button id="logout" type="button">Sair</button>
+    </header>
+
+    <section id="message"></section>
+
+    <section id="dashboard" class="view active">
+        <div class="dashboard-hero">
+            <div>
+                <span class="eyebrow">Balcao Janhes</span>
+                <h2>Turno aberto, chapa quente e caixa no ponto.</h2>
+            </div>
+            <div class="ticket-visual" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="metrics">
+            <article><span>Vendas do dia</span><strong id="m-sales">R$ 0,00</strong></article>
+            <article><span>Pedidos em andamento</span><strong id="m-open">0</strong></article>
+            <article><span>Caixa atual</span><strong id="m-cash">R$ 0,00</strong></article>
+            <article><span>Lucro do mes</span><strong id="m-profit">R$ 0,00</strong></article>
+        </div>
+        <div class="panel">
+            <h2>Alertas e lembretes</h2>
+            <div id="dashboard-alerts" class="list"></div>
+        </div>
+    </section>
+
+    <section id="orders" class="view">
+        <div class="grid two">
+            <form id="order-form" class="panel">
+                <h2>Novo pedido</h2>
+                <input type="hidden" id="order-id">
+                <div class="form-grid">
+                    <label class="span-2">Cliente<input id="order-customer" placeholder="Nome do cliente" required></label>
+                    <label>Telefone<input id="order-phone" placeholder="(00) 00000-0000"></label>
+                    <label>Troco para<input id="order-paid" type="number" step="0.01" min="0" placeholder="0,00"></label>
+                    <label class="span-2">Endereco<input id="order-address" placeholder="Rua, numero e complemento"></label>
+                    <label class="span-2">Observacoes<textarea id="order-notes" placeholder="Ponto da carne, retirada, entrega ou recados"></textarea></label>
+                    <label>Pagamento<select id="order-payment"><option>DINHEIRO</option><option>PIX</option><option>CARTAO_CREDITO</option><option>CARTAO_DEBITO</option><option>VALE_REFEICAO</option></select></label>
+                    <label>Status<select id="order-status"><option>PENDENTE</option><option>PREPARANDO</option><option>SAIU_PARA_ENTREGA</option><option>ENTREGUE</option><option>CANCELADO</option></select></label>
+                </div>
+                <div class="item-picker">
+                    <select id="order-product" aria-label="Produto"></select>
+                    <input id="order-qty" type="number" min="1" value="1" aria-label="Quantidade">
+                    <button type="button" id="add-item">Adicionar</button>
+                </div>
+                <div id="order-items" class="list compact"></div>
+                <button type="submit">Salvar pedido</button>
+            </form>
+            <div class="panel">
+                <div class="section-head"><h2>Pedidos</h2><input id="order-search" placeholder="Pesquisar cliente"></div>
+                <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Status</th><th>Total</th><th>Acoes</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="view">
+        <div class="grid two">
+            <form id="product-form" class="panel">
+                <h2>Produto</h2>
+                <input type="hidden" id="product-id">
+                <label>Nome<input id="product-name" placeholder="Ex.: X-Salada" required></label>
+                <label>Descricao<textarea id="product-description" placeholder="Ingredientes, tamanho ou observacoes"></textarea></label>
+                <label>Imagem URL<input id="product-image" placeholder="Link da foto do produto"></label>
+                <label>Categoria<select id="product-category"><option>LANCHES</option><option>BEBIDAS</option><option>SOBREMESAS</option><option>COMBOS</option><option>OUTROS</option></select></label>
+                <label>Valor<input id="product-price" type="number" step="0.01" min="0.01" placeholder="0,00" required></label>
+                <label>Estoque<input id="product-stock" type="number" min="0" value="0" required></label>
+                <label>Alerta estoque<input id="product-low-stock" type="number" min="0" value="5" required></label>
+                <label class="check"><input id="product-active" type="checkbox" checked> Ativo</label>
+                <button type="submit">Salvar produto</button>
+            </form>
+            <div class="panel">
+                <div class="section-head"><h2>Produtos</h2><input id="product-search" placeholder="Pesquisar produto"></div>
+                <div class="cards" id="products-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expenses" class="view">
+        <div class="grid two">
+            <form id="expense-form" class="panel">
+                <h2>Gasto</h2>
+                <input type="hidden" id="expense-id">
+                <label>Descricao<input id="expense-description" placeholder="Ex.: compra de paes" required></label>
+                <label>Valor<input id="expense-amount" type="number" step="0.01" min="0.01" placeholder="0,00" required></label>
+                <label>Data<input id="expense-date" type="date" required></label>
+                <button type="submit">Salvar gasto</button>
+            </form>
+            <div class="panel"><h2>Gastos</h2><div class="table-wrap"><table><tbody id="expenses-table"></tbody></table></div></div>
+        </div>
+    </section>
+
+    <section id="notes" class="view">
+        <div class="grid two">
+            <form id="note-form" class="panel">
+                <h2>Anotacao</h2>
+                <input type="hidden" id="note-id">
+                <label>Titulo<input id="note-title" placeholder="Titulo rapido" required></label>
+                <label>Conteudo<textarea id="note-content" placeholder="Anotacoes da operacao"></textarea></label>
+                <button type="submit">Salvar anotacao</button>
+            </form>
+            <div class="panel"><h2>Anotacoes</h2><div class="cards" id="notes-list"></div></div>
+        </div>
+    </section>
+
+    <section id="reminders" class="view">
+        <div class="grid two">
+            <form id="reminder-form" class="panel">
+                <h2>Lembrete</h2>
+                <input type="hidden" id="reminder-id">
+                <label>Descricao<input id="reminder-description" placeholder="Ex.: comprar refrigerante" required></label>
+                <label>Data e hora<input id="reminder-due" type="datetime-local" required></label>
+                <label>Status<select id="reminder-status"><option>PENDENTE</option><option>CONCLUIDO</option></select></label>
+                <button type="submit">Salvar lembrete</button>
+            </form>
+            <div class="panel"><h2>Lembretes</h2><div class="cards" id="reminders-list"></div></div>
+        </div>
+    </section>
+
+    <section id="reports" class="view">
+        <div class="panel">
+            <h2>Relatorios e fechamento</h2>
+            <div class="row">
+                <input id="report-start" type="date">
+                <input id="report-end" type="date">
+                <button id="load-report">Gerar</button>
+                <button id="download-pdf">PDF</button>
+            </div>
+            <div id="report-output" class="metrics"></div>
+        </div>
+    </section>
+
+    <section id="users" class="view">
+        <div class="grid two">
+            <form id="user-form" class="panel">
+                <h2>Usuario</h2>
+                <input type="hidden" id="user-id">
+                <label>Usuario<input id="user-name" required></label>
+                <label>E-mail<input id="user-email" type="email" required></label>
+                <label>Senha<input id="user-password" type="password" minlength="8" placeholder="Obrigatoria ao criar"></label>
+                <label>Perfil<select id="user-role"><option>FUNCIONARIO</option><option>GERENTE</option><option>ADMIN</option></select></label>
+                <label class="check"><input id="user-active" type="checkbox" checked> Ativo</label>
+                <button type="submit">Salvar usuario</button>
+            </form>
+            <div class="panel"><h2>Usuarios</h2><div class="table-wrap"><table><tbody id="users-table"></tbody></table></div></div>
+        </div>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
