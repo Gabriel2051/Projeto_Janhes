@@ -8,3 +8,8 @@ spring:
 server:
   error:
     include-message: never
+
+app:
+  security:
+    # Secure cookie is true by default (from application.yaml) — stated explicitly for clarity
+    cookie-secure: true

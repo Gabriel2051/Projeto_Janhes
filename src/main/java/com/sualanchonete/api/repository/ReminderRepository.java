@@ -10,4 +10,5 @@ import java.util.List;
 public interface ReminderRepository extends JpaRepository<Reminder, Long> {
     List<Reminder> findByStatusOrderByDueAtAsc(ReminderStatus status);
     List<Reminder> findByStatusAndDueAtBetweenOrderByDueAtAsc(ReminderStatus status, LocalDateTime start, LocalDateTime end);
+    List<Reminder> findByStatusAndDueAtLessThanEqualOrderByDueAtAsc(ReminderStatus status, LocalDateTime end);
 }

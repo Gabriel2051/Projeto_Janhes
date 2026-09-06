@@ -3,204 +3,805 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Projeto Janhes</title>
-    <meta name="theme-color" content="#ff7a1a">
+    <title>Balcão Janhes — Gestão de Lanchonete</title>
+    <meta name="theme-color" content="#b8431f">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="locked">
+
+<!-- TELA DE LOGIN -->
 <section id="login-screen" class="login-screen">
-    <div class="login-brand">
-        <span class="brand-mark">J</span>
-        <p>Lanchonete e atendimento</p>
-        <h1>Projeto Janhes</h1>
-        <div class="snack-visual" aria-hidden="true">
-            <span></span><span></span><span></span>
+    <div class="login-poster" aria-hidden="true">
+        <div class="poster-noise"></div>
+        <div class="poster-content">
+            <div class="poster-eyebrow">
+                <span class="stamp">Aberto desde 2014</span>
+                <span class="dot"></span>
+                <span class="stamp ghost">Atendimento &bull; Balcão &bull; Delivery</span>
+            </div>
+            <h1 class="poster-title">
+                <span>Balcão</span>
+                <span class="poster-title-em">Janhes</span>
+            </h1>
+            <p class="poster-sub">O sistema que organiza a sua lanchonete — do pedido ao fechamento de caixa, sem perder o tempero.</p>
+            <div class="poster-chalk" aria-hidden="true">
+                <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+                        <path d="M40 30 q12 -22 30 -8 q14 14 28 0 q12 -14 26 -4 q12 8 22 -2"/>
+                        <path d="M44 60 q60 -16 110 0 q40 12 80 0"/>
+                        <path d="M44 92 q60 14 110 0 q40 -10 80 0"/>
+                        <circle cx="200" cy="40" r="4" fill="currentColor"/>
+                        <circle cx="214" cy="52" r="3" fill="currentColor"/>
+                        <circle cx="196" cy="62" r="2.4" fill="currentColor"/>
+                    </g>
+                    <text x="40" y="120" font-family="Fraunces" font-weight="800" font-size="22" fill="currentColor">cardápio do dia</text>
+                </svg>
+            </div>
+            <ul class="poster-stats">
+                <li><strong>4</strong><span>telas</span></li>
+                <li><strong>1</strong><span>balcão</span></li>
+                <li><strong>∞</strong><span>pedidos</span></li>
+            </ul>
         </div>
     </div>
-    <form id="login-form" class="login-card">
-        <h2>Acesso administrativo</h2>
-        <label>Usuario<input id="username" autocomplete="username" required></label>
-        <label>Senha<input id="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit">Entrar</button>
-        <p id="login-message"></p>
+
+    <form id="login-form" class="login-card" autocomplete="off" novalidate>
+        <header class="login-card-head">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="14" width="36" height="22" rx="11" fill="#b8431f"/>
+                    <path d="M6 22 Q24 8 42 22" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M6 28 Q24 42 42 28" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M14 25 h20" stroke="#fff3df" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+                    <circle cx="17" cy="25" r="1.4" fill="#fff3df"/>
+                    <circle cx="24" cy="25" r="1.4" fill="#fff3df"/>
+                    <circle cx="31" cy="25" r="1.4" fill="#fff3df"/>
+                </svg>
+            </span>
+            <div>
+                <h2>Entrar no balcão</h2>
+                <p>Use suas credenciais para abrir o turno.</p>
+            </div>
+        </header>
+
+        <label class="field">
+            <span>Usuário</span>
+            <input id="username" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required placeholder="seu usuário">
+        </label>
+
+        <label class="field">
+            <span>Senha</span>
+            <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+            <button type="button" class="reveal" id="reveal-password" aria-label="Mostrar senha">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+        </label>
+
+        <div class="login-foot">
+            <small>Dica: o primeiro acesso usa <code>admin</code> / <code>admin12345</code></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg">
+            <span>Abrir turno</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+
+        <p id="login-message" role="alert"></p>
     </form>
 </section>
 
-<aside class="sidebar">
+<!-- APP -->
+<aside class="sidebar" aria-label="Navegação principal">
     <div class="brand">
-        <span class="brand-mark">J</span>
-        <div>
-            <h1>Projeto Janhes</h1>
-            <small>Lanchonete</small>
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="14" width="36" height="22" rx="11" fill="#b8431f"/>
+                <path d="M6 22 Q24 8 42 22" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M6 28 Q24 42 42 28" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </span>
+        <div class="brand-text">
+            <strong>Balcão Janhes</strong>
+            <small>Sua lanchonete no ponto</small>
         </div>
+        <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Recolher menu" title="Recolher menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
     </div>
-    <button data-view="dashboard" class="active">Dashboard</button>
-    <button data-view="orders">Pedidos</button>
-    <button data-view="products">Produtos</button>
-    <button data-view="expenses">Gastos</button>
-    <button data-view="notes">Anotacoes</button>
-    <button data-view="reminders">Lembretes</button>
-    <button data-view="reports">Relatorios</button>
-    <button data-view="users">Usuarios</button>
+
+    <nav class="nav">
+        <button data-view="dashboard" class="nav-item active">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.4"/><rect x="14" y="3" width="7" height="5" rx="1.4"/><rect x="14" y="12" width="7" height="9" rx="1.4"/><rect x="3" y="16" width="7" height="5" rx="1.4"/></svg>
+            </span>
+            <span class="nav-label">Painel</span>
+        </button>
+        <button data-view="orders" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12.2a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 1 1 6 0"/></svg>
+            </span>
+            <span class="nav-label">Pedidos</span>
+            <span class="nav-badge" id="badge-orders" hidden>0</span>
+        </button>
+        <button data-view="products" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11a2 2 0 0 1-2 1.7H7a2 2 0 0 1-2-1.7z"/><path d="M8 9 12 4l4 5"/><path d="M9 13h6M9 17h4"/></svg>
+            </span>
+            <span class="nav-label">Cardápio</span>
+        </button>
+        <button data-view="expenses" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12l4 4v10a1 1 0 0 1-1 1H4z"/><path d="M16 5v4h4"/><path d="M8 12h6M8 15h4"/></svg>
+            </span>
+            <span class="nav-label">Gastos</span>
+        </button>
+        <button data-view="notes" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5z"/><path d="M8 9h7M8 12h7M8 15h4"/></svg>
+            </span>
+            <span class="nav-label">Anotações</span>
+        </button>
+        <button data-view="reminders" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h12l-1.4-1.6A3 3 0 0 1 16 12V10a4 4 0 0 0-8 0v2a3 3 0 0 1-.6 2.4z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+            </span>
+            <span class="nav-label">Lembretes</span>
+            <span class="nav-badge nav-badge-warn" id="badge-reminders" hidden>0</span>
+        </button>
+        <button data-view="reports" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V5M15 20v-7M20 20V3"/></svg>
+            </span>
+            <span class="nav-label">Relatórios</span>
+        </button>
+        <button data-view="users" class="nav-item">
+            <span class="nav-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </span>
+            <span class="nav-label">Equipe</span>
+        </button>
+    </nav>
+
+    <div class="sidebar-foot">
+        <div class="who" id="who-am-i" hidden>
+            <span class="avatar" id="who-avatar">A</span>
+            <div>
+                <strong id="who-name">Admin</strong>
+                <small id="who-role">Administrador</small>
+            </div>
+        </div>
+        <button id="logout" type="button" class="btn btn-ghost btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l-5-5 5-5"/><path d="M5 12h12"/><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/></svg>
+            <span>Encerrar turno</span>
+        </button>
+    </div>
 </aside>
 
 <main>
     <header class="topbar">
-        <div>
-            <strong id="view-title">Dashboard</strong>
-            <span>Operacao diaria, caixa e financeiro</span>
+        <div class="topbar-left">
+            <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div>
+                <span class="eyebrow" id="view-eyebrow">Visão geral</span>
+                <strong id="view-title">Painel</strong>
+            </div>
         </div>
-        <button id="logout" type="button">Sair</button>
+        <div class="topbar-right">
+            <span class="shift-pill">
+                <span class="shift-dot"></span>
+                <span id="shift-label">Turno aberto</span>
+            </span>
+            <span class="clock" id="live-clock" aria-live="off">--:--</span>
+        </div>
     </header>
 
-    <section id="message"></section>
+    <section id="message" aria-live="polite"></section>
 
+    <!-- DASHBOARD -->
     <section id="dashboard" class="view active">
-        <div class="dashboard-hero">
-            <div>
-                <span class="eyebrow">Balcao Janhes</span>
-                <h2>Turno aberto, chapa quente e caixa no ponto.</h2>
+        <div class="hero">
+            <div class="hero-text">
+                <span class="hero-eyebrow"><span class="pulse"></span> Balcão Janhes</span>
+                <h1>Turno aberto, chapa quente e o caixa no ponto.</h1>
+                <p>Um olhar rápido do que está acontecendo agora: vendas, pedidos em curso, lembretes pendentes e o resultado do mês.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" type="button" data-go="orders">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                        Novo pedido
+                    </button>
+                    <button class="btn btn-soft" type="button" data-go="reports">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V5M15 20v-7M20 20V3"/></svg>
+                        Ver fechamento
+                    </button>
+                </div>
             </div>
-            <div class="ticket-visual" aria-hidden="true">
-                <span></span><span></span><span></span>
+            <div class="hero-ticket" aria-hidden="true">
+                <div class="ticket">
+                    <div class="ticket-head">
+                        <span>Pedido #0214</span>
+                        <span class="ticket-time">agora</span>
+                    </div>
+                    <div class="ticket-row"><span>X-Salada</span><strong>R$ 18,00</strong></div>
+                    <div class="ticket-row"><span>Batata frita</span><strong>R$ 12,00</strong></div>
+                    <div class="ticket-row"><span>Coca 350ml</span><strong>R$ 6,00</strong></div>
+                    <div class="ticket-divider"></div>
+                    <div class="ticket-row total"><span>Total</span><strong>R$ 36,00</strong></div>
+                    <div class="ticket-foot">
+                        <span class="ticket-tag">Balcão</span>
+                        <span class="ticket-tag">Pix</span>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="metrics">
-            <article><span>Vendas do dia</span><strong id="m-sales">R$ 0,00</strong></article>
-            <article><span>Pedidos em andamento</span><strong id="m-open">0</strong></article>
-            <article><span>Caixa atual</span><strong id="m-cash">R$ 0,00</strong></article>
-            <article><span>Lucro do mes</span><strong id="m-profit">R$ 0,00</strong></article>
+
+        <div class="kpis">
+            <article class="kpi kpi-sales">
+                <div class="kpi-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 16V9M11 16V5M15 16v-4M19 16v-9"/></svg>
+                </div>
+                <div>
+                    <span class="kpi-label">Vendas de hoje</span>
+                    <strong id="m-sales">R$ 0,00</strong>
+                    <small id="m-sales-sub">0 pedidos pagos</small>
+                </div>
+            </article>
+            <article class="kpi kpi-orders">
+                <div class="kpi-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                    <span class="kpi-label">Pedidos em curso</span>
+                    <strong id="m-open">0</strong>
+                    <small id="m-open-sub">Pendentes + preparando</small>
+                </div>
+            </article>
+            <article class="kpi kpi-cash">
+                <div class="kpi-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="14" r="1.2" fill="currentColor"/></svg>
+                </div>
+                <div>
+                    <span class="kpi-label">Caixa de hoje</span>
+                    <strong id="m-cash">R$ 0,00</strong>
+                    <small id="m-cash-sub">Somatório do dia</small>
+                </div>
+            </article>
+            <article class="kpi kpi-profit">
+                <div class="kpi-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>
+                </div>
+                <div>
+                    <span class="kpi-label">Lucro do mês</span>
+                    <strong id="m-profit">R$ 0,00</strong>
+                    <small id="m-profit-sub">Vendas − gastos do mês</small>
+                </div>
+            </article>
         </div>
-        <div class="panel">
-            <h2>Alertas e lembretes</h2>
-            <div id="dashboard-alerts" class="list"></div>
+
+        <div class="dash-grid">
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Alertas & prazos</h2>
+                        <p>Lembretes com vencimento próximo ou atrasados.</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" type="button" data-go="reminders">Ver tudo</button>
+                </header>
+                <div id="dashboard-alerts" class="list">
+                    <div class="empty">
+                        <span class="empty-ico" aria-hidden="true">☕</span>
+                        <strong>Tudo em dia</strong>
+                        <small>Nenhum lembrete nas próximas 24 horas.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Mais vendidos</h2>
+                        <p>Top 5 produtos que saíram nos pedidos pagos.</p>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" type="button" data-go="products">Cardápio</button>
+                </header>
+                <div id="dashboard-top-products" class="list compact">
+                    <div class="empty">
+                        <span class="empty-ico" aria-hidden="true">🍔</span>
+                        <strong>Sem dados ainda</strong>
+                        <small>Comece a registrar pedidos pagos.</small>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- PEDIDOS -->
     <section id="orders" class="view">
-        <div class="grid two">
-            <form id="order-form" class="panel">
-                <h2>Novo pedido</h2>
+        <div class="layout-2col">
+            <form id="order-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="order-form-eyebrow">Novo</span>
+                        <h2 id="order-form-title">Pedido no balcão</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-order" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="order-id">
-                <div class="form-grid">
-                    <label class="span-2">Cliente<input id="order-customer" placeholder="Nome do cliente" required></label>
-                    <label>Telefone<input id="order-phone" placeholder="(00) 00000-0000"></label>
-                    <label>Troco para<input id="order-paid" type="number" step="0.01" min="0" placeholder="0,00"></label>
-                    <label class="span-2">Endereco<input id="order-address" placeholder="Rua, numero e complemento"></label>
-                    <label class="span-2">Observacoes<textarea id="order-notes" placeholder="Ponto da carne, retirada, entrega ou recados"></textarea></label>
-                    <label>Pagamento<select id="order-payment"><option>DINHEIRO</option><option>PIX</option><option>CARTAO_CREDITO</option><option>CARTAO_DEBITO</option><option>VALE_REFEICAO</option></select></label>
-                    <label>Status<select id="order-status"><option>PENDENTE</option><option>PREPARANDO</option><option>SAIU_PARA_ENTREGA</option><option>ENTREGUE</option><option>CANCELADO</option></select></label>
+
+                <fieldset class="fs">
+                    <legend>Cliente</legend>
+                    <div class="grid-2">
+                        <label class="field">
+                            <span>Nome</span>
+                            <input id="order-customer" placeholder="Nome do cliente" required>
+                        </label>
+                        <label class="field">
+                            <span>Telefone</span>
+                            <input id="order-phone" placeholder="(00) 00000-0000" inputmode="tel">
+                        </label>
+                        <label class="field col-2">
+                            <span>Endereço</span>
+                            <input id="order-address" placeholder="Rua, número e complemento">
+                        </label>
+                        <label class="field col-2">
+                            <span>Observações</span>
+                            <textarea id="order-notes" placeholder="Ponto da carne, retirar no balcão, recados para a cozinha…"></textarea>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fs">
+                    <legend>Pagamento & status</legend>
+                    <div class="grid-2">
+                        <label class="field">
+                            <span>Forma de pagamento</span>
+                            <select id="order-payment">
+                                <option value="DINHEIRO">Dinheiro</option>
+                                <option value="PIX">Pix</option>
+                                <option value="CARTAO_CREDITO">Cartão de crédito</option>
+                                <option value="CARTAO_DEBITO">Cartão de débito</option>
+                                <option value="VALE_REFEICAO">Vale-refeição</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Status</span>
+                            <select id="order-status">
+                                <option value="PENDENTE">Pendente</option>
+                                <option value="PREPARANDO">Preparando</option>
+                                <option value="SAIU_PARA_ENTREGA">Saiu para entrega</option>
+                                <option value="ENTREGUE">Entregue</option>
+                                <option value="CANCELADO">Cancelado</option>
+                            </select>
+                        </label>
+                        <label class="field col-2">
+                            <span>Valor pago / troco para</span>
+                            <input id="order-paid" type="number" step="0.01" min="0" placeholder="0,00">
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fs">
+                    <legend>Itens do pedido</legend>
+                    <div class="item-picker">
+                        <select id="order-product" aria-label="Produto"></select>
+                        <input id="order-qty" type="number" min="1" value="1" aria-label="Quantidade">
+                        <button type="button" id="add-item" class="btn btn-primary btn-sm">Adicionar</button>
+                    </div>
+                    <div id="order-items" class="list compact"></div>
+                    <div class="totals">
+                        <div><span>Subtotal</span><strong id="order-subtotal">R$ 0,00</strong></div>
+                        <div><span>Troco</span><strong id="order-change">R$ 0,00</strong></div>
+                        <div class="totals-grand"><span>Total</span><strong id="order-total">R$ 0,00</strong></div>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar pedido
+                    </button>
                 </div>
-                <div class="item-picker">
-                    <select id="order-product" aria-label="Produto"></select>
-                    <input id="order-qty" type="number" min="1" value="1" aria-label="Quantidade">
-                    <button type="button" id="add-item">Adicionar</button>
-                </div>
-                <div id="order-items" class="list compact"></div>
-                <button type="submit">Salvar pedido</button>
             </form>
+
             <div class="panel">
-                <div class="section-head"><h2>Pedidos</h2><input id="order-search" placeholder="Pesquisar cliente"></div>
-                <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Status</th><th>Total</th><th>Acoes</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+                <header class="panel-head">
+                    <div>
+                        <h2>Pedidos</h2>
+                        <p>Filtre por cliente, status ou forma de pagamento.</p>
+                    </div>
+                    <div class="filter-row">
+                        <input id="order-search" class="input-search" placeholder="Buscar por cliente…">
+                        <select id="order-filter-status" class="select-mini">
+                            <option value="">Todos os status</option>
+                            <option>PENDENTE</option>
+                            <option>PREPARANDO</option>
+                            <option>SAIU_PARA_ENTREGA</option>
+                            <option>ENTREGUE</option>
+                            <option>CANCELADO</option>
+                        </select>
+                    </div>
+                </header>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Status</th>
+                                <th>Pagamento</th>
+                                <th class="num">Total</th>
+                                <th class="end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- PRODUTOS -->
     <section id="products" class="view">
-        <div class="grid two">
-            <form id="product-form" class="panel">
-                <h2>Produto</h2>
+        <div class="layout-2col">
+            <form id="product-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="product-form-eyebrow">Cardápio</span>
+                        <h2 id="product-form-title">Produto</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-product" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="product-id">
-                <label>Nome<input id="product-name" placeholder="Ex.: X-Salada" required></label>
-                <label>Descricao<textarea id="product-description" placeholder="Ingredientes, tamanho ou observacoes"></textarea></label>
-                <label>Imagem URL<input id="product-image" placeholder="Link da foto do produto"></label>
-                <label>Categoria<select id="product-category"><option>LANCHES</option><option>BEBIDAS</option><option>SOBREMESAS</option><option>COMBOS</option><option>OUTROS</option></select></label>
-                <label>Valor<input id="product-price" type="number" step="0.01" min="0.01" placeholder="0,00" required></label>
-                <label>Estoque<input id="product-stock" type="number" min="0" value="0" required></label>
-                <label>Alerta estoque<input id="product-low-stock" type="number" min="0" value="5" required></label>
-                <label class="check"><input id="product-active" type="checkbox" checked> Ativo</label>
-                <button type="submit">Salvar produto</button>
+
+                <div class="grid-2">
+                    <label class="field col-2">
+                        <span>Nome</span>
+                        <input id="product-name" placeholder="Ex.: X-Salada artesanal" required>
+                    </label>
+                    <label class="field col-2">
+                        <span>Descrição</span>
+                        <textarea id="product-description" placeholder="Ingredientes, porção, acompanhamentos…"></textarea>
+                    </label>
+                    <label class="field col-2">
+                        <span>URL da imagem</span>
+                        <input id="product-image" placeholder="https://… (opcional)">
+                    </label>
+                    <label class="field">
+                        <span>Categoria</span>
+                        <select id="product-category">
+                            <option>LANCHES</option>
+                            <option>BEBIDAS</option>
+                            <option>SOBREMESAS</option>
+                            <option>COMBOS</option>
+                            <option>OUTROS</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Preço</span>
+                        <input id="product-price" type="number" step="0.01" min="0.01" placeholder="0,00" required>
+                    </label>
+                    <label class="field">
+                        <span>Estoque atual</span>
+                        <input id="product-stock" type="number" min="0" value="0" required>
+                    </label>
+                    <label class="field">
+                        <span>Alerta de estoque</span>
+                        <input id="product-low-stock" type="number" min="0" value="5" required>
+                    </label>
+                    <label class="check col-2">
+                        <input id="product-active" type="checkbox" checked>
+                        <span>Disponível no cardápio</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar produto
+                    </button>
+                </div>
             </form>
+
             <div class="panel">
-                <div class="section-head"><h2>Produtos</h2><input id="product-search" placeholder="Pesquisar produto"></div>
-                <div class="cards" id="products-list"></div>
+                <header class="panel-head">
+                    <div>
+                        <h2>Cardápio</h2>
+                        <p>O que sai da cozinha hoje.</p>
+                    </div>
+                    <div class="filter-row">
+                        <input id="product-search" class="input-search" placeholder="Buscar produto…">
+                        <select id="product-filter-category" class="select-mini">
+                            <option value="">Todas</option>
+                            <option>LANCHES</option>
+                            <option>BEBIDAS</option>
+                            <option>SOBREMESAS</option>
+                            <option>COMBOS</option>
+                            <option>OUTROS</option>
+                        </select>
+                    </div>
+                </header>
+                <div id="products-list" class="cards-grid"></div>
             </div>
         </div>
     </section>
 
+    <!-- GASTOS -->
     <section id="expenses" class="view">
-        <div class="grid two">
-            <form id="expense-form" class="panel">
-                <h2>Gasto</h2>
+        <div class="layout-2col">
+            <form id="expense-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="expense-form-eyebrow">Saída</span>
+                        <h2 id="expense-form-title">Registrar gasto</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-expense" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="expense-id">
-                <label>Descricao<input id="expense-description" placeholder="Ex.: compra de paes" required></label>
-                <label>Valor<input id="expense-amount" type="number" step="0.01" min="0.01" placeholder="0,00" required></label>
-                <label>Data<input id="expense-date" type="date" required></label>
-                <button type="submit">Salvar gasto</button>
+                <label class="field">
+                    <span>Descrição</span>
+                    <input id="expense-description" placeholder="Ex.: compra de pães da manhã" required>
+                </label>
+                <div class="grid-2">
+                    <label class="field">
+                        <span>Valor</span>
+                        <input id="expense-amount" type="number" step="0.01" min="0.01" placeholder="0,00" required>
+                    </label>
+                    <label class="field">
+                        <span>Data</span>
+                        <input id="expense-date" type="date" required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar gasto
+                    </button>
+                </div>
             </form>
-            <div class="panel"><h2>Gastos</h2><div class="table-wrap"><table><tbody id="expenses-table"></tbody></table></div></div>
+
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Gastos do turno</h2>
+                        <p>Tudo que sai do caixa, do pão ao gás.</p>
+                    </div>
+                </header>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Descrição</th><th>Data</th><th class="num">Valor</th><th class="end">Ações</th></tr></thead>
+                        <tbody id="expenses-table"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- ANOTAÇÕES -->
     <section id="notes" class="view">
-        <div class="grid two">
-            <form id="note-form" class="panel">
-                <h2>Anotacao</h2>
+        <div class="layout-2col">
+            <form id="note-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="note-form-eyebrow">Mural</span>
+                        <h2 id="note-form-title">Anotação rápida</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-note" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="note-id">
-                <label>Titulo<input id="note-title" placeholder="Titulo rapido" required></label>
-                <label>Conteudo<textarea id="note-content" placeholder="Anotacoes da operacao"></textarea></label>
-                <button type="submit">Salvar anotacao</button>
+                <label class="field">
+                    <span>Título</span>
+                    <input id="note-title" placeholder="Ex.: Trocar filtro da chapa" required>
+                </label>
+                <label class="field">
+                    <span>Conteúdo</span>
+                    <textarea id="note-content" placeholder="Detalhes, contexto, quem fica responsável…"></textarea>
+                </label>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar anotação
+                    </button>
+                </div>
             </form>
-            <div class="panel"><h2>Anotacoes</h2><div class="cards" id="notes-list"></div></div>
+
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Mural de recados</h2>
+                        <p>O que precisa ficar visível para a equipe.</p>
+                    </div>
+                </header>
+                <div id="notes-list" class="cards-grid note-grid"></div>
+            </div>
         </div>
     </section>
 
+    <!-- LEMBRETES -->
     <section id="reminders" class="view">
-        <div class="grid two">
-            <form id="reminder-form" class="panel">
-                <h2>Lembrete</h2>
+        <div class="layout-2col">
+            <form id="reminder-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="reminder-form-eyebrow">Agenda</span>
+                        <h2 id="reminder-form-title">Novo lembrete</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-reminder" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="reminder-id">
-                <label>Descricao<input id="reminder-description" placeholder="Ex.: comprar refrigerante" required></label>
-                <label>Data e hora<input id="reminder-due" type="datetime-local" required></label>
-                <label>Status<select id="reminder-status"><option>PENDENTE</option><option>CONCLUIDO</option></select></label>
-                <button type="submit">Salvar lembrete</button>
+                <label class="field">
+                    <span>Descrição</span>
+                    <input id="reminder-description" placeholder="Ex.: comprar refrigerante" required>
+                </label>
+                <div class="grid-2">
+                    <label class="field">
+                        <span>Data e hora</span>
+                        <input id="reminder-due" type="datetime-local" required>
+                    </label>
+                    <label class="field">
+                        <span>Status</span>
+                        <select id="reminder-status">
+                            <option value="PENDENTE">Pendente</option>
+                            <option value="CONCLUIDO">Concluído</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar lembrete
+                    </button>
+                </div>
             </form>
-            <div class="panel"><h2>Lembretes</h2><div class="cards" id="reminders-list"></div></div>
+
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Próximos lembretes</h2>
+                        <p>Em ordem de vencimento. Os atrasados aparecem primeiro.</p>
+                    </div>
+                </header>
+                <div id="reminders-list" class="cards-grid note-grid"></div>
+            </div>
         </div>
     </section>
 
+    <!-- RELATÓRIOS -->
     <section id="reports" class="view">
         <div class="panel">
-            <h2>Relatorios e fechamento</h2>
-            <div class="row">
-                <input id="report-start" type="date">
-                <input id="report-end" type="date">
-                <button id="load-report">Gerar</button>
-                <button id="download-pdf">PDF</button>
+            <header class="panel-head">
+                <div>
+                    <span class="eyebrow">Fechamento</span>
+                    <h2>Relatórios e caixa</h2>
+                    <p>Selecione o período e gere o resumo — ou baixe o PDF pronto para imprimir.</p>
+                </div>
+            </header>
+
+            <div class="quick-periods">
+                <button type="button" class="chip" data-period="today">Hoje</button>
+                <button type="button" class="chip" data-period="yesterday">Ontem</button>
+                <button type="button" class="chip" data-period="week">Esta semana</button>
+                <button type="button" class="chip" data-period="month">Este mês</button>
+                <button type="button" class="chip" data-period="year">Este ano</button>
             </div>
-            <div id="report-output" class="metrics"></div>
+
+            <div class="form-row">
+                <label class="field">
+                    <span>De</span>
+                    <input id="report-start" type="date">
+                </label>
+                <label class="field">
+                    <span>Até</span>
+                    <input id="report-end" type="date">
+                </label>
+                <div class="form-row-actions">
+                    <button id="load-report" type="button" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v6h-6"/></svg>
+                        Gerar
+                    </button>
+                    <button id="download-pdf" type="button" class="btn btn-soft">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 12l6 6 6-6"/><path d="M5 20h14"/></svg>
+                        PDF
+                    </button>
+                </div>
+            </div>
+
+            <div id="report-output" class="kpis" aria-live="polite"></div>
+
+            <div class="panel-sub" id="report-cash-breakdown" hidden>
+                <header class="panel-sub-head">
+                    <h3>Caixa por forma de pagamento</h3>
+                </header>
+                <div id="report-cash-list" class="cash-list"></div>
+            </div>
         </div>
     </section>
 
+    <!-- USUÁRIOS -->
     <section id="users" class="view">
-        <div class="grid two">
-            <form id="user-form" class="panel">
-                <h2>Usuario</h2>
+        <div class="layout-2col">
+            <form id="user-form" class="panel" autocomplete="off">
+                <header class="panel-head">
+                    <div>
+                        <span class="eyebrow" id="user-form-eyebrow">Equipe</span>
+                        <h2 id="user-form-title">Membro da equipe</h2>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="cancel-user" hidden>Cancelar</button>
+                </header>
                 <input type="hidden" id="user-id">
-                <label>Usuario<input id="user-name" required></label>
-                <label>E-mail<input id="user-email" type="email" required></label>
-                <label>Senha<input id="user-password" type="password" minlength="8" placeholder="Obrigatoria ao criar"></label>
-                <label>Perfil<select id="user-role"><option>FUNCIONARIO</option><option>GERENTE</option><option>ADMIN</option></select></label>
-                <label class="check"><input id="user-active" type="checkbox" checked> Ativo</label>
-                <button type="submit">Salvar usuario</button>
+                <div class="grid-2">
+                    <label class="field">
+                        <span>Usuário</span>
+                        <input id="user-name" required>
+                    </label>
+                    <label class="field">
+                        <span>E-mail</span>
+                        <input id="user-email" type="email" required>
+                    </label>
+                    <label class="field col-2">
+                        <span>Senha</span>
+                        <input id="user-password" type="password" minlength="8" placeholder="Mínimo 8 caracteres — obrigatória ao criar">
+                    </label>
+                    <label class="field">
+                        <span>Perfil</span>
+                        <select id="user-role">
+                            <option value="FUNCIONARIO">Funcionário</option>
+                            <option value="GERENTE">Gerente</option>
+                            <option value="ADMIN">Administrador</option>
+                        </select>
+                    </label>
+                    <label class="check col-2">
+                        <input id="user-active" type="checkbox" checked>
+                        <span>Acesso liberado</span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                        Salvar usuário
+                    </button>
+                </div>
             </form>
-            <div class="panel"><h2>Usuarios</h2><div class="table-wrap"><table><tbody id="users-table"></tbody></table></div></div>
+
+            <div class="panel">
+                <header class="panel-head">
+                    <div>
+                        <h2>Equipe</h2>
+                        <p>Quem entra no balcão, e com qual permissão.</p>
+                    </div>
+                </header>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Membro</th><th>Perfil</th><th>Status</th><th class="end">Ações</th></tr></thead>
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </section>
 </main>
+
+<!-- MODAL DE CONFIRMAÇÃO -->
+<div class="modal" id="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header>
+            <h3 id="modal-title">Tem certeza?</h3>
+            <button class="modal-close" type="button" data-modal-close aria-label="Fechar">×</button>
+        </header>
+        <p id="modal-body">Essa ação não pode ser desfeita.</p>
+        <footer>
+            <button type="button" class="btn btn-ghost" data-modal-close>Voltar</button>
+            <button type="button" class="btn btn-danger" id="modal-confirm">Confirmar</button>
+        </footer>
+    </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
 <script src="/app.js"></script>
 </body>
 </html>

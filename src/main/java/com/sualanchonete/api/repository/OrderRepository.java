@@ -13,6 +13,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByCreatedAtBetweenOrderByCreatedAtDesc(LocalDateTime start, LocalDateTime end);
     Page<Order> findByCreatedAtBetween(LocalDateTime start, LocalDateTime end, Pageable pageable);
     Page<Order> findByCustomerNameContainingIgnoreCase(String customerName, Pageable pageable);
+    Page<Order> findByCustomerNameContainingIgnoreCaseAndCreatedAtBetween(String customerName, LocalDateTime start, LocalDateTime end, Pageable pageable);
     List<Order> findByStatusAndPaidAtBetween(OrderStatus status, LocalDateTime start, LocalDateTime end);
     long countByStatus(OrderStatus status);
 }

@@ -34,14 +34,15 @@ public class FinanceService {
     public Map<String, Object> dashboard() {
         LocalDate today = LocalDate.now();
         YearMonth month = YearMonth.now();
+        Map<String, Object> todayReport = report(today, today);
         Map<String, Object> data = new LinkedHashMap<>();
-        data.put("vendasDia", report(today, today).get("vendas"));
+        data.put("vendasDia", todayReport.get("vendas"));
         data.put("pedidosPendentes", orderRepository.countByStatus(OrderStatus.PENDENTE));
         data.put("pedidosPreparando", orderRepository.countByStatus(OrderStatus.PREPARANDO));
-        data.put("caixaAtual", cashClosing(today, today));
+        data.put("caixaAtual", todayReport.get("caixa"));
         data.put("lucroMes", report(month.atDay(1), month.atEndOfMonth()).get("lucro"));
-        data.put("alertas", reminderRepository.findByStatusAndDueAtBetweenOrderByDueAtAsc(
-                ReminderStatus.PENDENTE, LocalDateTime.now(), LocalDateTime.now().plusHours(24)));
+        data.put("alertas", reminderRepository.findByStatusAndDueAtLessThanEqualOrderByDueAtAsc(
+                ReminderStatus.PENDENTE, LocalDateTime.now().plusHours(24)));
         return data;
     }
 

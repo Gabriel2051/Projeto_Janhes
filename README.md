@@ -23,7 +23,7 @@ Acesse:
 O banco principal usa PostgreSQL:
 
 - Host: `localhost`
-- Porta: `5432`
+- Porta: `5433` (PostgreSQL 17 local; padrão configurado no perfil development) ou `5432`
 - Database: `janhes`
 - Usuario: `postgres`
 - Senha: `12345678`

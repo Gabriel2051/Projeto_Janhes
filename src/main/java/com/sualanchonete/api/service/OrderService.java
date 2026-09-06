@@ -39,12 +39,24 @@ public class OrderService {
 
     @Transactional(readOnly = true)
     public Page<OrderResponse> list(LocalDateTime start, LocalDateTime end, String search, Pageable pageable) {
-        if (search != null && !search.isBlank()) {
+        boolean hasSearch = search != null && !search.isBlank();
+        boolean hasStart = start != null;
+        boolean hasEnd = end != null;
+
+        if (hasStart || hasEnd) {
+            LocalDateTime effectiveStart = hasStart ? start : LocalDateTime.of(2000, 1, 1, 0, 0);
+            LocalDateTime effectiveEnd = hasEnd ? end : LocalDateTime.now().plusYears(100);
+            if (hasSearch) {
+                return orderRepository.findByCustomerNameContainingIgnoreCaseAndCreatedAtBetween(
+                        search.trim(), effectiveStart, effectiveEnd, pageable).map(this::toResponse);
+            }
+            return orderRepository.findByCreatedAtBetween(effectiveStart, effectiveEnd, pageable).map(this::toResponse);
+        }
+
+        if (hasSearch) {
             return orderRepository.findByCustomerNameContainingIgnoreCase(search.trim(), pageable).map(this::toResponse);
         }
-        if (start != null && end != null) {
-            return orderRepository.findByCreatedAtBetween(start, end, pageable).map(this::toResponse);
-        }
+
         return orderRepository.findAll(pageable).map(this::toResponse);
     }
 
@@ -90,37 +102,50 @@ public class OrderService {
     private void apply(Order order, OrderRequest request) {
         order.setCustomerName(request.customerName().trim());
         order.setCustomerPhone(blankToNull(request.customerPhone()));
-        order.setCustomerAddress(request.customerAddress());
-        order.setNotes(request.notes());
+        order.setCustomerAddress(blankToNull(request.customerAddress()));
+        order.setNotes(blankToNull(request.notes()));
         order.setPaymentMethod(request.paymentMethod());
         order.setStatus(request.status());
-        if (request.status() == OrderStatus.ENTREGUE && order.getPaidAt() == null) {
-            order.setPaidAt(LocalDateTime.now());
-            order.setDeliveredAt(LocalDateTime.now());
-        }
-        if (request.status() != OrderStatus.ENTREGUE) {
+        if (request.status() == OrderStatus.ENTREGUE) {
+            if (order.getPaidAt() == null) {
+                order.setPaidAt(LocalDateTime.now());
+            }
+            if (order.getDeliveredAt() == null) {
+                order.setDeliveredAt(LocalDateTime.now());
+            }
+        } else {
             order.setPaidAt(null);
             order.setDeliveredAt(null);
         }
 
-        BigDecimal total = BigDecimal.ZERO;
+        java.util.Map<Long, Integer> consolidated = new java.util.LinkedHashMap<>();
         for (var itemRequest : request.items()) {
-            Product product = productRepository.findById(itemRequest.productId())
-                    .orElseThrow(() -> new EntityNotFoundException("Produto nao encontrado: " + itemRequest.productId()));
+            consolidated.merge(itemRequest.productId(), itemRequest.quantity(), Integer::sum);
+        }
+
+        BigDecimal total = BigDecimal.ZERO;
+        for (var entry : consolidated.entrySet()) {
+            Long productId = entry.getKey();
+            int quantity = entry.getValue();
+            Product product = productRepository.findById(productId)
+                    .orElseThrow(() -> new EntityNotFoundException("Produto nao encontrado: " + productId));
             if (!product.isActive()) {
                 throw new IllegalArgumentException("Produto inativo nao pode entrar em pedidos: " + product.getName());
             }
             OrderItem item = new OrderItem();
             item.setOrder(order);
             item.setProduct(product);
-            item.setQuantity(itemRequest.quantity());
+            item.setQuantity(quantity);
             item.setUnitPrice(product.getPrice());
-            item.setSubtotal(product.getPrice().multiply(BigDecimal.valueOf(itemRequest.quantity())));
+            item.setSubtotal(product.getPrice().multiply(BigDecimal.valueOf(quantity)));
             order.getItems().add(item);
             total = total.add(item.getSubtotal());
         }
         order.setTotal(total);
         var amountPaid = request.amountPaid() == null ? BigDecimal.ZERO : request.amountPaid();
+        if (amountPaid.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Valor pago nao pode ser negativo");
+        }
         order.setAmountPaid(amountPaid);
         order.setChangeAmount(order.getPaymentMethod() == com.sualanchonete.api.domain.PaymentMethod.DINHEIRO && amountPaid.compareTo(total) > 0
                 ? amountPaid.subtract(total)
@@ -163,7 +188,13 @@ public class OrderService {
         OrderStatusHistory history = new OrderStatusHistory();
         history.setOrder(order);
         history.setStatus(status);
+        history.setChangedBy(currentActor());
         order.getHistory().add(history);
+    }
+
+    private String currentActor() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        return auth == null ? "sistema" : auth.getName();
     }
 
     private Order find(Long id) {

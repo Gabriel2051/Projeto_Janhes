@@ -46,6 +46,8 @@ public class AuthService {
     public LoginResult login(String username, String password) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
         AppUser user = userRepository.findByUsernameIgnoreCase(username).orElseThrow();
+        // Revoke any existing active sessions before issuing a new token
+        refreshTokenRepository.revokeAllActiveByUser(user.getId(), LocalDateTime.now());
         String refresh = newRefreshToken(user);
         auditService.log("LOGIN", "AppUser", user.getId());
         return new LoginResult(new AuthResponse(jwtService.createAccessToken(user), user.getUsername(), user.getRole()), refresh);
